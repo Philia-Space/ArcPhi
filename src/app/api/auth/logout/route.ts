@@ -1,7 +1,9 @@
+import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 
 export async function POST() {
-  cookies().delete('phi_token');
-  redirect('/');
+  const cookieStore = await cookies();
+  cookieStore.delete('phi_token');
+
+  return NextResponse.json({ success: true });
 }
